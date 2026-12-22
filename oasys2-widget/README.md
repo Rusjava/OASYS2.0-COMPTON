@@ -66,6 +66,16 @@ The output is a `ShadowData` carrying an `S4Beam`; connect it to a
 **Shadow4 File Writer** widget to write HDF5 rays (`S4Beam.write_h5`), or to any
 shadow4 optical element.
 
+## Conventions
+
+* **Emittance** — the X-/Y-emittance fields specify the **rms normalized
+  emittance** (σ² = εβ/γ), in m·rad.
+* **Energy spread** — the "relative energy spread" field specifies the **rms
+  relative energy spread** (σ_γ/γ).
+* **Width** — a Gaussian transverse "width" (laser pulse or electron bunch)
+  denotes the 1/e intensity (density) radius, i.e. √2 × the rms σ, so the
+  transverse profile is exp(−r²/w²).
+
 ## Notes
 
 * Ray generation uses a vectorized importance sampler (positions from the
