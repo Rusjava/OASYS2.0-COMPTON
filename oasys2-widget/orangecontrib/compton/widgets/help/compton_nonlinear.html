@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Compton Source (non-linear) Help</title>
+<style>
+body { font-family: sans-serif; max-width: 60em; margin: 2em auto; padding: 0 1em; line-height: 1.5; }
+h1 { font-size: 1.4em; }
+code { background: #f0f0f0; padding: 0 0.2em; }
+</style>
+</head>
+<body>
+<h1>Compton Source (non-linear)</h1>
+
+<p>Non-linear (multi-harmonic) laser-electron Compton (Thomson) X-ray source. In
+addition to the fundamental, this model computes the higher harmonics
+(order&nbsp;&ge;&nbsp;2) produced by the relativistic non-linearity of the laser
+field. The laser intensity is carried through every spectral quantity, so the
+spectrum and angular distribution differ from the linear (single-harmonic)
+source. The Compton recoil is always included.</p>
+
+<h2>Harmonic order</h2>
+<p>The <b>Harmonic order number</b> on the <b>General</b> tab selects the harmonic:
+1 = fundamental, 2 = second harmonic, 3 = third harmonic, and so on. The on-axis
+photon energy scales with the order: for the default 50&nbsp;MeV / 1.204&nbsp;eV
+source the on-axis energies are about 45.9&nbsp;keV (order 1), 91.8&nbsp;keV
+(order 2) and 137.7&nbsp;keV (order 3).</p>
+
+<h2>To generate rays</h2>
+<ol>
+<li>Set the electron-bunch and laser parameters on the <b>Electron Beam</b> and
+<b>Laser</b> tabs.</li>
+<li>On the <b>General</b> tab, choose the <b>Harmonic order number</b>.</li>
+<li>On the <b>Ray Generation</b> tab, set the photon-energy window around the
+harmonic on-axis energy. For order 2 use e.g. 88&ndash;96&nbsp;keV; for order 3
+use e.g. 134&ndash;142&nbsp;keV. A window far from the resonance makes generation
+very slow or empty.</li>
+<li>Optionally enable <b>Emittance spread</b> to account for the electron
+transverse momentum spread (this slightly broadens and shifts the spectrum).</li>
+<li>Click <b>Run Shadow4/Source</b>.</li>
+</ol>
+
+<p>Throughout the code, a Gaussian transverse &ldquo;width&rdquo; (laser pulse and
+electron bunch) denotes the 1/e intensity (density) radius, i.e. &radic;2 times the rms
+&sigma;, so the transverse profile is exp(&minus;r<sup>2</sup>/w<sup>2</sup>). The
+emittances are rms normalized emittances, and the electron energy spread is the rms
+relative spread.</p>
+
+<p>The output is a <code>ShadowData</code>/<code>S4Beam</code> that can be written
+to HDF5 with the <b>Shadow4 File Writer</b> or traced through shadow4 optical
+elements.</p>
+</body>
+</html>

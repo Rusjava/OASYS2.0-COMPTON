@@ -91,7 +91,6 @@ class OWCompton(GenericElement, TriggerToolsDecorator):
     max_energy_keV = Setting(48.0)
 
     use_emittance_spread = Setting(0)
-    use_monte_carlo = Setting(1)
     use_compton = Setting(1)
 
     precision = Setting(0.001)
@@ -136,9 +135,6 @@ class OWCompton(GenericElement, TriggerToolsDecorator):
         oasysgui.lineEdit(box_physics, self, "use_emittance_spread",
                           "Emittance spread (0=off, 1=on)", labelWidth=260, valueType=int,
                           orientation="horizontal", tooltip="use_emittance_spread")
-        oasysgui.lineEdit(box_physics, self, "use_monte_carlo",
-                          "Monte-Carlo averaging (0=off, 1=on)", labelWidth=260, valueType=int,
-                          orientation="horizontal", tooltip="use_monte_carlo")
         oasysgui.lineEdit(box_physics, self, "use_compton",
                           "Compton cross-sections (0=off, 1=on)", labelWidth=260, valueType=int,
                           orientation="horizontal", tooltip="use_compton")
@@ -246,7 +242,6 @@ class OWCompton(GenericElement, TriggerToolsDecorator):
             min_energy_J=self.min_energy_keV * 1e3 * E,
             max_energy_J=self.max_energy_keV * 1e3 * E,
             use_emittance_spread=bool(self.use_emittance_spread),
-            use_monte_carlo=bool(self.use_monte_carlo),
             use_compton=bool(self.use_compton),
             precision=self.precision,
             np_geometric_factor=self.np_geometric_factor,

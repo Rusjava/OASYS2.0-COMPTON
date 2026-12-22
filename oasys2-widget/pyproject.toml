@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "oasys2-compton"
-version = "1.0.0"
-description = "Laser-electron Compton (Thomson) X-ray source widget for OASYS 2.0"
+version = "1.1.1"
+description = "Laser-electron Compton (Thomson) X-ray source widgets (linear and non-linear) for OASYS 2.0"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "GPL-3.0-or-later"

@@ -8,9 +8,12 @@ and the ``orangecontrib.compton`` widget package.
 """
 
 from .electron_bunch import ElectronBunch, E, MC2
-from .laser_pulse import LaserPulse, HC
+from .laser_pulse import LaserPulse, HC, C
 from .integrator import AdaptiveLegendreGaussIntegrator, MaxCountExceeded
 from .physics import ThompsonSource
+from .nonlinear_physics import NonLinearThompsonSource
+from . import fourier_integrator
 
-__all__ = ["ElectronBunch", "LaserPulse", "ThompsonSource", "E", "MC2", "HC",
-           "AdaptiveLegendreGaussIntegrator", "MaxCountExceeded"]
+__all__ = ["ElectronBunch", "LaserPulse", "ThompsonSource", "NonLinearThompsonSource",
+           "E", "MC2", "HC", "C",
+           "AdaptiveLegendreGaussIntegrator", "MaxCountExceeded", "fourier_integrator"]

@@ -89,3 +89,34 @@ class ElectronBunch:
         dpx = self.get_x_spread()
         dpy = self.get_y_spread()
         return numpy.exp(-(thetax / dpx) ** 2 - (thetay / dpy) ** 2) / dpx / dpy / numpy.pi
+
+    # ---- Gaussian spatial / gamma distributions ----
+
+    def t_spatial_distribution(self, r):
+        """Transversal spatial distribution of electrons in the Gaussian bunch."""
+        r = numpy.asarray(r, dtype=float)
+        if r.ndim == 1:
+            K = (r[0] - self.shift[0]) ** 2 / self.get_x_width2(r[2] - self.shift[2]) \
+                + (r[1] - self.shift[1]) ** 2 / self.get_y_width2(r[2] - self.shift[2])
+            return numpy.exp(-K) / self.get_x_width(r[2] - self.shift[2]) \
+                / self.get_y_width(r[2] - self.shift[2]) / numpy.pi
+        K = (r[:, 0] - self.shift[0]) ** 2 / self.get_x_width2(r[:, 2] - self.shift[2]) \
+            + (r[:, 1] - self.shift[1]) ** 2 / self.get_y_width2(r[:, 2] - self.shift[2])
+        return numpy.exp(-K) / self.get_x_width(r[:, 2] - self.shift[2]) \
+            / self.get_y_width(r[:, 2] - self.shift[2]) / numpy.pi
+
+    def l_spatial_distribution(self, r):
+        """Longitudinal Gaussian spatial distribution of electrons in the bunch."""
+        r = numpy.asarray(r, dtype=float)
+        if r.ndim == 1:
+            return numpy.exp(-((r[2] - self.shift[2]) / self.length) ** 2) \
+                / self.length / numpy.sqrt(numpy.pi)
+        return numpy.exp(-((r[:, 2] - self.shift[2]) / self.length) ** 2) \
+            / self.length / numpy.sqrt(numpy.pi)
+
+    def gamma_distribution(self, g):
+        """Gaussian distribution of electrons by factor gamma (delgamma is the
+        rms relative spread, so the 1/e width is sqrt(2)*delgamma)."""
+        g = numpy.asarray(g, dtype=float)
+        return 1.0 / (numpy.sqrt(2.0) * self.delgamma) / self.gamma / numpy.sqrt(numpy.pi) \
+            * numpy.exp(-((g - self.gamma) / (numpy.sqrt(2.0) * self.delgamma) / self.gamma) ** 2)

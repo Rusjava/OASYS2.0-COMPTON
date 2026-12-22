@@ -64,8 +64,6 @@ class ComptonLightSource(S4LightSourceBase):
         energy so the rejection sampler is efficient out of the box.
     use_emittance_spread : bool, optional
         Account for the transverse electron momentum spread.
-    use_monte_carlo : bool, optional
-        Use Monte-Carlo (vs deterministic) emittance averaging.
     use_compton : bool, optional
         Use Compton (vs pure Thomson) cross-sections.
     precision : float, optional
@@ -99,7 +97,6 @@ class ComptonLightSource(S4LightSourceBase):
                  min_energy_J=None,
                  max_energy_J=None,
                  use_emittance_spread=False,
-                 use_monte_carlo=True,
                  use_compton=True,
                  precision=0.001,
                  np_geometric_factor=50000,
@@ -135,7 +132,6 @@ class ComptonLightSource(S4LightSourceBase):
         self._max_energy_J = max_energy_J if max_energy_J is not None else 1.1 * on_axis
 
         self._use_emittance_spread = use_emittance_spread
-        self._use_monte_carlo = use_monte_carlo
         self._use_compton = use_compton
         self._precision = precision
         self._np_geometric_factor = int(np_geometric_factor)
@@ -165,7 +161,6 @@ class ComptonLightSource(S4LightSourceBase):
             ("min_energy_J", "Minimum ray energy", "J"),
             ("max_energy_J", "Maximum ray energy", "J"),
             ("use_emittance_spread", "Account for the emittance spread", ""),
-            ("use_monte_carlo", "Monte-Carlo emittance averaging", ""),
             ("use_compton", "Compton cross-sections", ""),
             ("precision", "Deterministic integration precision", ""),
             ("np_geometric_factor", "Geometric-factor Monte-Carlo points", ""),
@@ -226,7 +221,6 @@ class ComptonLightSource(S4LightSourceBase):
         ts.set_ray_ranges(self._ray_x_angle_range, self._ray_y_angle_range,
                           self._min_energy_J, self._max_energy_J)
         ts.set_e_spread(self._use_emittance_spread)
-        ts.set_is_monte_carlo(self._use_monte_carlo)
         ts.set_is_compton(self._use_compton)
         ts.set_precision(self._precision)
         ts.set_np_geometric_factor(self._np_geometric_factor)
@@ -276,7 +270,6 @@ class ComptonLightSource(S4LightSourceBase):
         txt += "\n    ray_x_angle_range=%g, ray_y_angle_range=%g," % (self._ray_x_angle_range, self._ray_y_angle_range)
         txt += "\n    min_energy_J=%g, max_energy_J=%g," % (self._min_energy_J, self._max_energy_J)
         txt += "\n    use_emittance_spread=%r," % self._use_emittance_spread
-        txt += "\n    use_monte_carlo=%r," % self._use_monte_carlo
         txt += "\n    use_compton=%r," % self._use_compton
         txt += "\n    precision=%g," % self._precision
         txt += "\n    np_geometric_factor=%d, np_emittance=%d)" % (self._np_geometric_factor, self._np_emittance)
