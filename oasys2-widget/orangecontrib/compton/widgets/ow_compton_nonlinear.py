@@ -96,7 +96,7 @@ class OWComptonNonLinear(GenericElement, TriggerToolsDecorator):
     min_energy_keV = Setting(44.0)
     max_energy_keV = Setting(48.0)
 
-    use_emittance_spread = Setting(0)
+    use_emittance_spread = Setting(False)
 
     precision = Setting(0.001)
     np_geometric_factor = Setting(50000)
@@ -140,9 +140,8 @@ class OWComptonNonLinear(GenericElement, TriggerToolsDecorator):
         oasysgui.lineEdit(box_physics, self, "order_number",
                           "Harmonic order number", labelWidth=260, valueType=int,
                           orientation="horizontal", tooltip="order_number")
-        oasysgui.lineEdit(box_physics, self, "use_emittance_spread",
-                          "Emittance spread (0=off, 1=on)", labelWidth=260, valueType=int,
-                          orientation="horizontal", tooltip="use_emittance_spread")
+        gui.checkBox(box_physics, self, "use_emittance_spread",
+                     "Emittance spread", tooltip="use_emittance_spread")
 
         # -------------------------------------------------------------- #
         # Electron bunch                                                  #

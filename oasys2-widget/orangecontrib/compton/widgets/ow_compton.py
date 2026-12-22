@@ -90,8 +90,8 @@ class OWCompton(GenericElement, TriggerToolsDecorator):
     min_energy_keV = Setting(44.0)
     max_energy_keV = Setting(48.0)
 
-    use_emittance_spread = Setting(0)
-    use_compton = Setting(1)
+    use_emittance_spread = Setting(False)
+    use_compton = Setting(True)
 
     precision = Setting(0.001)
     np_geometric_factor = Setting(50000)
@@ -132,12 +132,10 @@ class OWCompton(GenericElement, TriggerToolsDecorator):
                           orientation="horizontal", tooltip="seed")
 
         box_physics = oasysgui.widgetBox(tab_mc, "Physics", addSpace=True, orientation="vertical", height=160)
-        oasysgui.lineEdit(box_physics, self, "use_emittance_spread",
-                          "Emittance spread (0=off, 1=on)", labelWidth=260, valueType=int,
-                          orientation="horizontal", tooltip="use_emittance_spread")
-        oasysgui.lineEdit(box_physics, self, "use_compton",
-                          "Compton cross-sections (0=off, 1=on)", labelWidth=260, valueType=int,
-                          orientation="horizontal", tooltip="use_compton")
+        gui.checkBox(box_physics, self, "use_emittance_spread",
+                     "Emittance spread", tooltip="use_emittance_spread")
+        gui.checkBox(box_physics, self, "use_compton",
+                     "Compton cross-sections", tooltip="use_compton")
 
         # -------------------------------------------------------------- #
         # Electron bunch                                                  #
