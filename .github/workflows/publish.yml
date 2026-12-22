@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org<YOUR_PYPI_PACKAGE_NAME>
+      url: https://pypi.org
     permissions:
       id-token: write
 
