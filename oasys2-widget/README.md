@@ -42,7 +42,14 @@ tests/                           standalone regression tests
 
 ## Installation
 
-Requires an OASYS 2.0 environment (Python 3.14, `oasys2`, `shadow4`).
+Requires an OASYS 2.0 environment (Python 3.14, `oasys2`, `shadow4`,
+`oasys2-shadow4`). Install from PyPI:
+
+```bash
+pip install oasys2-compton
+```
+
+or, for development, from a checkout:
 
 ```bash
 pip install -e .
@@ -50,6 +57,12 @@ pip install -e .
 
 The widgets then appear in the OASYS 2.0 canvas toolbox under
 **Compton ⏵ Sources**.
+
+> **Python 3.14 / numpy caveat.** As of `oasys2` 0.0.64, the `oasys2`
+> dependency pins `numpy==2.2.6`, which has no Python 3.14 wheels. A plain
+> `pip install oasys2-compton` on Python 3.14 may therefore not resolve to a
+> supported installation; Python 3.11–3.13 should resolve. This is an upstream
+> `oasys2` constraint, not something `oasys2-compton` controls.
 
 > **numpy version note.** numpy 2.0–2.2 has a "temporary elision" bug on
 > Python 3.14 (numpy issue [#30435](https://github.com/numpy/numpy/issues/30435))
