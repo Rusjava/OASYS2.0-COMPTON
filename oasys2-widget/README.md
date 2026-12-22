@@ -1,13 +1,16 @@
-# OASYS 2.0 Compton Source
+# OASYS 2.0 Compton Sources
 
-A laser-electron Compton (Thomson) X-ray source widget for
+Laser-electron Compton (Thomson) X-ray source widgets for
 [OASYS 2.0](https://github.com/oasys-kit/oasys2), backed by
-[shadow4](https://github.com/oasys-kit/shadow4).
+[shadow4](https://github.com/oasys-kit/shadow4): a linear (single-harmonic)
+**Compton Source** and a non-linear (multi-harmonic) **Compton Source
+(non-linear)**.
 
-This is a Python port of the Java `ThomsonSource` physics application
+The linear physics is a Python port of the Java `ThomsonSource` application
 (`ThompsonSource.java`, `ElectronBunch.java`, `LaserPulse.java`,
-`AdaptiveLegendreGaussIntegrator.java`). The physics is a faithful
-transcription of the Java implementation, using
+`AdaptiveLegendreGaussIntegrator.java`); the non-linear physics ports the Java
+`NonLinearThomsonSource` and `FourierHarmonicIntegrator`. The physics is a
+faithful transcription of the Java implementation, using
 
 * `numpy` in place of EJML `SimpleMatrix`,
 * `scipy.stats.qmc.Sobol` in place of `SobolSequenceGenerator`,
@@ -28,7 +31,12 @@ compton/                         physics engine (pure numpy/scipy, no shadow4)
   integrator.py                  AdaptiveLegendreGaussIntegrator
   physics.py                     ThompsonSource (flux, Stokes, ray generation)
   compton_light_source.py        ComptonLightSource(S4LightSourceBase)
-orangecontrib/compton/widgets/   the OWCompton OASYS 2.0 widget
+  fourier_integrator.py          FourierHarmonicIntegrator (non-linear harmonics)
+  nonlinear_physics.py           NonLinearThompsonSource (harmonic order >= 1)
+  nonlinear_light_source.py      NonLinearComptonLightSource(S4LightSourceBase)
+orangecontrib/compton/widgets/   the OASYS 2.0 widgets
+  ow_compton.py                  OWCompton ("Compton Source", linear)
+  ow_compton_nonlinear.py        OWComptonNonLinear ("Compton Source (non-linear)")
 tests/                           standalone regression tests
 ```
 
@@ -40,7 +48,7 @@ Requires an OASYS 2.0 environment (Python 3.14, `oasys2`, `shadow4`).
 pip install -e .
 ```
 
-The widget then appears in the OASYS 2.0 canvas toolbox under
+The widgets then appear in the OASYS 2.0 canvas toolbox under
 **Compton ⏵ Sources**.
 
 > **numpy version note.** numpy 2.0–2.2 has a "temporary elision" bug on
@@ -54,6 +62,11 @@ The widget then appears in the OASYS 2.0 canvas toolbox under
 
 ## Usage
 
+Both widgets share the same General, Electron Beam, Laser and Ray Generation
+tabs.
+
+**Compton Source** (linear)
+
 1. Drag the **Compton Source** widget onto the canvas.
 2. Set the electron-bunch and laser-pulse parameters (General, Electron Beam,
    Laser tabs).
@@ -61,6 +74,22 @@ The widget then appears in the OASYS 2.0 canvas toolbox under
    scattered energy (the source is a peaked, quasi-monochromatic emitter, so
    the rejection sampler is only efficient inside a narrow window).
 4. Click **Run Shadow4/Source**.
+
+**Compton Source (non-linear)**
+
+1. Drag the **Compton Source (non-linear)** widget onto the canvas.
+2. Set the electron-bunch and laser-pulse parameters (Electron Beam and Laser
+   tabs).
+3. In the General tab, set the **Harmonic order number** (1 = fundamental,
+   2 = second harmonic, 3 = third harmonic, …). Compton recoil is always
+   included (there is no "Compton cross-sections" toggle).
+4. In the Ray Generation tab, set the photon-energy window around the
+   *harmonic* on-axis energy. For the default 50 MeV / 1.204 eV source the
+   on-axis energies are about 45.9 keV (order 1), 91.8 keV (order 2) and
+   137.7 keV (order 3); e.g. 88–96 keV works for order 2 and 134–142 keV for
+   order 3. A window far from the resonance makes generation very slow or
+   empty.
+5. Click **Run Shadow4/Source**.
 
 The output is a `ShadowData` carrying an `S4Beam`; connect it to a
 **Shadow4 File Writer** widget to write HDF5 rays (`S4Beam.write_h5`), or to any
@@ -93,6 +122,11 @@ shadow4 optical element.
 * The default electron energy (50 MeV) and laser photon energy (1.204 eV)
   produce an on-axis X-ray energy of about 46 keV; adjust the photon-energy
   window in the Ray Generation tab if you change these.
+* The non-linear model carries the position-dependent laser intensity `I(r)`
+  through every spectral quantity, so the spectrum is not separable from the
+  spatial overlap. Its ray generation uses a vectorized Fourier integrator
+  (`compton/fourier_integrator.py`, with the recurrence identity for the
+  zero-order harmonics) combined with a longitudinal time integral.
 
 ## License
 
