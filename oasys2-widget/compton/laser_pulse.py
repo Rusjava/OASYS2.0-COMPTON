@@ -43,14 +43,20 @@ class LaserPulse:
                           tuple(self.polarization), self.direction.copy())
 
     # ---- width ----
+    #
+    # The width is the 1/e intensity radius (sqrt(2)*sigma, where sigma is the
+    # rms), so the transverse intensity/density profile is exp(-r^2/w^2).
 
     def get_width(self, z):
+        """Return the 1/e intensity radius at position z."""
         return numpy.sqrt((self.rlength + z * z / self.rlength) * self.rk)
 
     def get_width2(self, z):
+        """Return the 1/e intensity radius squared at position z."""
         return (self.rlength + z * z / self.rlength) * self.rk
 
     def set_width(self, w):
+        """Set the 1/e intensity radius."""
         self.rlength = w * w / self.rk
 
     # ---- photon energy ----

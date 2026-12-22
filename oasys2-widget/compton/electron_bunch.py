@@ -19,12 +19,15 @@ MC2 = 0.5109989461
 class ElectronBunch:
     """Electron bunch parameters and derived transverse quantities.
 
-    All lengths are in metres, emittances in m*rad, and gamma is the
-    relativistic factor.
+    All lengths are in metres, gamma is the relativistic factor, the emittances
+    are rms normalized emittances (m*rad), and ``delgamma`` is the rms relative
+    energy spread. The transverse "width" returned by :meth:`get_x_width` etc.
+    is the 1/e density radius (sqrt(2)*sigma), so the density is
+    exp(-x^2/w^2).
     """
 
     def __init__(self, gamma=50 / MC2, number=0.2 / E * 1e-9, delgamma=1.25e-3,
-                 length=0.0015, epsx=1e-6, epsy=1e-6, betax=0.02, betay=0.02,
+                 length=0.0015, epsx=5e-7, epsy=5e-7, betax=0.02, betay=0.02,
                  shift=None):
         self.gamma = gamma
         self.number = number
@@ -42,30 +45,32 @@ class ElectronBunch:
                              self.shift.copy())
 
     # ---- widths and angular spreads ----
+    #
+    # The width is the 1/e density radius (sqrt(2)*sigma), so get_x_width2
+    # returns 2*sigma_x^2 = 2*(beta + z^2/beta)*eps/gamma (eps is the rms
+    # normalized emittance). The angular spread is the 1/e width
+    # (sqrt(2)*sigma_theta).
 
     def get_x_width(self, z):
-        return numpy.sqrt((self.betax + z * z / self.betax) * self.epsx / self.gamma)
+        return numpy.sqrt(2 * (self.betax + z * z / self.betax) * self.epsx / self.gamma)
 
     def get_x_width2(self, z):
-        return (self.betax + z * z / self.betax) * self.epsx / self.gamma
+        return 2 * (self.betax + z * z / self.betax) * self.epsx / self.gamma
 
     def get_x_spread(self):
-        return numpy.sqrt(self.epsx / self.gamma / self.betax)
+        return numpy.sqrt(2 * self.epsx / self.gamma / self.betax)
 
     def get_y_width(self, z):
-        return numpy.sqrt((self.betay + z * z / self.betay) * self.epsy / self.gamma)
+        return numpy.sqrt(2 * (self.betay + z * z / self.betay) * self.epsy / self.gamma)
 
     def get_y_width2(self, z):
-        return (self.betay + z * z / self.betay) * self.epsy / self.gamma
+        return 2 * (self.betay + z * z / self.betay) * self.epsy / self.gamma
 
     def get_y_spread(self):
-        return numpy.sqrt(self.epsy / self.gamma / self.betay)
+        return numpy.sqrt(2 * self.epsy / self.gamma / self.betay)
 
     def get_width(self, z):
         return numpy.sqrt(self.get_x_width(z) * self.get_y_width(z))
-
-    def get_width2(self, z):
-        return numpy.sqrt(self.get_x_width2(z) * self.get_y_width2(z))
 
     def get_spread(self):
         return numpy.sqrt(self.get_x_spread() * self.get_y_spread())

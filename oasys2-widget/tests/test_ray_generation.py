@@ -27,7 +27,7 @@ def test_defaults_match_java():
     assert abs(eb.gamma - 50 / MC2) < 1e-12
     assert abs(eb.delgamma - 1.25e-3) < 1e-15
     assert abs(eb.length - 0.0015) < 1e-15
-    assert abs(eb.epsx - 1e-6) < 1e-20
+    assert abs(eb.epsx - 5e-7) < 1e-20
     assert abs(eb.betax - 0.02) < 1e-15
     assert abs(lp.photonenergy - 1.204 * E) < 1e-30
     assert abs(lp.length - 1.5e-3) < 1e-15
@@ -72,8 +72,8 @@ def test_geometric_factor_bounds():
 def test_importance_sampler_energy_distribution():
     """The importance-sampled rays must reproduce the spectral density.
 
-    The scattered spectrum is a Gaussian in the electron gamma with relative
-    width ``delgamma``, i.e. an energy width ~sqrt(2)*delgamma*E0 (broadened a
+    The scattered spectrum is a Gaussian in the electron gamma with rms relative
+    width ``delgamma``, i.e. an energy width ~2*delgamma*E0 (broadened a
     little by the finite angular box). Check the mean and standard deviation of
     the generated ray energies against that expectation.
     """
@@ -86,7 +86,7 @@ def test_importance_sampler_energy_distribution():
     rays = source.get_rays(30000)
     ekev = rays[:, 10] / (1e3 * E)
     e0_keV = e_res / (1e3 * E)
-    expected_std = numpy.sqrt(2.0) * source.eb.delgamma * e0_keV
+    expected_std = 2.0 * source.eb.delgamma * e0_keV
 
     # mean within ~0.3% of the on-axis energy (slightly lower from the angular box)
     assert abs(ekev.mean() - e0_keV) < 0.005 * e0_keV

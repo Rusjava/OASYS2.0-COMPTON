@@ -64,8 +64,8 @@ class OWCompton(GenericElement, TriggerToolsDecorator):
     electron_charge_nC = Setting(0.2)
     electron_energy_spread = Setting(1.25)  # x1e-3
     electron_length_mm = Setting(1.5)
-    emittance_x_um = Setting(1.0)           # x1e-6 m*rad
-    emittance_y_um = Setting(1.0)
+    emittance_x_um = Setting(0.5)           # x1e-6 m*rad (rms normalized)
+    emittance_y_um = Setting(0.5)
     betax_mm = Setting(20.0)                # x1e-3 m
     betay_mm = Setting(20.0)
 
@@ -152,13 +152,13 @@ class OWCompton(GenericElement, TriggerToolsDecorator):
         oasysgui.lineEdit(box_el, self, "electron_charge_nC", "Bunch charge [nC]", labelWidth=260,
                           valueType=float, orientation="horizontal", tooltip="electron_charge_nC")
         oasysgui.lineEdit(box_el, self, "electron_energy_spread",
-                          "Relative energy spread [x1e-3]", labelWidth=260, valueType=float,
+                          "Relative energy spread (rms) [x1e-3]", labelWidth=260, valueType=float,
                           orientation="horizontal", tooltip="electron_energy_spread")
         oasysgui.lineEdit(box_el, self, "electron_length_mm", "Bunch semi-length [mm]", labelWidth=260,
                           valueType=float, orientation="horizontal", tooltip="electron_length_mm")
-        oasysgui.lineEdit(box_el, self, "emittance_x_um", "Emittance X [um*rad]", labelWidth=260,
+        oasysgui.lineEdit(box_el, self, "emittance_x_um", "rms normalized emittance X [um*rad]", labelWidth=260,
                           valueType=float, orientation="horizontal", tooltip="emittance_x_um")
-        oasysgui.lineEdit(box_el, self, "emittance_y_um", "Emittance Y [um*rad]", labelWidth=260,
+        oasysgui.lineEdit(box_el, self, "emittance_y_um", "rms normalized emittance Y [um*rad]", labelWidth=260,
                           valueType=float, orientation="horizontal", tooltip="emittance_y_um")
         oasysgui.lineEdit(box_el, self, "betax_mm", "Beta function X [mm]", labelWidth=260,
                           valueType=float, orientation="horizontal", tooltip="betax_mm")

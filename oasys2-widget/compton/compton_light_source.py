@@ -36,11 +36,11 @@ class ComptonLightSource(S4LightSourceBase):
     electron_charge_nC : float, optional
         Electron bunch charge in nC.
     electron_energy_spread : float, optional
-        Relative electron beam energy spread (dimensionless, e.g. 1.25e-3).
+        rms relative electron beam energy spread (dimensionless, e.g. 1.25e-3).
     electron_length_m : float, optional
         Electron bunch semi-length in m.
     emittance_x, emittance_y : float, optional
-        Transverse geometric emittances in m*rad.
+        Transverse rms normalized emittances in m*rad.
     betax, betay : float, optional
         Beta functions in m.
     laser_photon_energy_eV : float, optional
@@ -83,8 +83,8 @@ class ComptonLightSource(S4LightSourceBase):
                  electron_charge_nC=0.2,
                  electron_energy_spread=1.25e-3,
                  electron_length_m=1.5e-3,
-                 emittance_x=1e-6,
-                 emittance_y=1e-6,
+                 emittance_x=5e-7,
+                 emittance_y=5e-7,
                  betax=0.02,
                  betay=0.02,
                  laser_photon_energy_eV=1.204,
@@ -148,10 +148,10 @@ class ComptonLightSource(S4LightSourceBase):
             ("seed", "Seed for the Monte-Carlo generator", ""),
             ("electron_energy_MeV", "Electron beam energy", "MeV"),
             ("electron_charge_nC", "Electron bunch charge", "nC"),
-            ("electron_energy_spread", "Relative electron beam energy spread", ""),
+            ("electron_energy_spread", "Relative electron beam energy spread (rms)", ""),
             ("electron_length_m", "Electron bunch semi-length", "m"),
-            ("emittance_x", "Horizontal geometric emittance", "m*rad"),
-            ("emittance_y", "Vertical geometric emittance", "m*rad"),
+            ("emittance_x", "Horizontal rms normalized emittance", "m*rad"),
+            ("emittance_y", "Vertical rms normalized emittance", "m*rad"),
             ("betax", "Horizontal beta function", "m"),
             ("betay", "Vertical beta function", "m"),
             ("laser_photon_energy_eV", "Laser photon energy", "eV"),
@@ -293,7 +293,7 @@ class ComptonLightSource(S4LightSourceBase):
         info += "  Electron energy:         %.4g MeV\n" % self._electron_energy_MeV
         info += "  Electron gamma:          %.4g\n" % (self._electron_energy_MeV / MC2)
         info += "  Bunch charge:            %.4g nC\n" % self._electron_charge_nC
-        info += "  Relative energy spread:  %.4g\n" % self._electron_energy_spread
+        info += "  Relative energy spread (rms):  %.4g\n" % self._electron_energy_spread
         info += "  Laser photon energy:     %.4g eV\n" % self._laser_photon_energy_eV
         info += "  Laser pulse energy:      %.4g J\n" % self._laser_pulse_energy_J
         info += "  Crossing angle:          %.4g rad\n" % self._crossing_angle_rad

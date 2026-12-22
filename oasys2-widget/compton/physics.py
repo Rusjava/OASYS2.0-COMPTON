@@ -137,7 +137,7 @@ class ThompsonSource:
         dot = lp.direction[2]  # direction dot (0,0,1)
         cs2 = (1 + dot) / 2
         sn2 = (1 - dot) / 2
-        w2 = lp.get_width2(0) + eb.get_width2(0)
+        w2 = lp.get_width2(0) + eb.get_y_width2(0)
         l2 = lp.length * lp.length + eb.length * eb.length
         return numpy.sqrt(w2 / (l2 * sn2 + w2 * cs2) / cs2)
 
@@ -213,12 +213,12 @@ class ThompsonSource:
         gamma = self._gamma_scattered(csphi, e, th2)
         gamma2 = gamma * gamma
         g_e = self.eb.gamma
-        res = self.total_flux * e * 1.5 / numpy.pi ** 1.5 / self.eb.delgamma / g_e \
+        res = self.total_flux * e * 1.5 / numpy.pi ** 1.5 / (self.SQRT2 * self.eb.delgamma) / g_e \
             * self.lp.photonenergy / e ** 2 * g_e ** 5 \
             / (1 + gamma2 * th2 + 4 * self._gamma_ac() * g_e) ** 2 \
             / (1 + 2 * gamma * self._gamma_ac()) \
             * (1 + ((1 - gamma2 * th2) / (1 + gamma2 * th2)) ** 2) \
-            * numpy.exp(-((gamma - g_e) / self.eb.delgamma / g_e) ** 2)
+            * numpy.exp(-((gamma - g_e) / (self.SQRT2 * self.eb.delgamma) / g_e) ** 2)
         return res if numpy.isfinite(res) else 0.0
 
     def _gamma_ac(self):
@@ -233,10 +233,10 @@ class ThompsonSource:
         gamma = (2 * ac + numpy.sqrt(4 * ac * ac + koef)) / koef
         gamma2 = gamma * gamma
         g_e = self.eb.gamma
-        m11 = self.total_flux * e * 3.0 / numpy.pi ** 1.5 / self.eb.delgamma / g_e \
+        m11 = self.total_flux * e * 3.0 / numpy.pi ** 1.5 / (self.SQRT2 * self.eb.delgamma) / g_e \
             * self.lp.photonenergy / e ** 2 * g_e ** 5 \
             / (1 + gamma2 * th + 4 * ac * g_e) ** 2 / (1 + 2 * gamma * ac) \
-            * numpy.exp(-((gamma - g_e) / self.eb.delgamma / g_e) ** 2)
+            * numpy.exp(-((gamma - g_e) / (self.SQRT2 * self.eb.delgamma) / g_e) ** 2)
         mlt = (1 - gamma2 * th) / (1 + gamma2 * th)
         m12 = m11 * mlt
         m22 = m12 * mlt
@@ -663,12 +663,12 @@ class ThompsonSource:
         gamma = (2.0 * ac + numpy.sqrt(4.0 * ac * ac + koef)) / koef
         gamma2 = numpy.square(gamma)
         g_e = self.eb.gamma
-        res = self.total_flux * e * 1.5 / numpy.pi ** 1.5 / self.eb.delgamma / g_e \
+        res = self.total_flux * e * 1.5 / numpy.pi ** 1.5 / (self.SQRT2 * self.eb.delgamma) / g_e \
             * self.lp.photonenergy / numpy.square(e) * (g_e ** 5) \
             / numpy.square(1.0 + gamma2 * th2 + 4.0 * ac * g_e) \
             / (1.0 + 2.0 * gamma * ac) \
             * (1.0 + numpy.square((1.0 - gamma2 * th2) / (1.0 + gamma2 * th2))) \
-            * numpy.exp(-numpy.square((gamma - g_e) / self.eb.delgamma / g_e))
+            * numpy.exp(-numpy.square((gamma - g_e) / (self.SQRT2 * self.eb.delgamma) / g_e))
         return numpy.where(numpy.isfinite(res), res, 0.0)
 
     def _direction_frequency_polarization_no_spread_vec(self, n, v, e):
@@ -680,10 +680,10 @@ class ThompsonSource:
         gamma = (2.0 * ac + numpy.sqrt(4.0 * ac * ac + koef)) / koef
         gamma2 = numpy.square(gamma)
         g_e = self.eb.gamma
-        m11 = self.total_flux * e * 3.0 / numpy.pi ** 1.5 / self.eb.delgamma / g_e \
+        m11 = self.total_flux * e * 3.0 / numpy.pi ** 1.5 / (self.SQRT2 * self.eb.delgamma) / g_e \
             * self.lp.photonenergy / numpy.square(e) * (g_e ** 5) \
             / numpy.square(1.0 + gamma2 * th + 4.0 * ac * g_e) / (1.0 + 2.0 * gamma * ac) \
-            * numpy.exp(-numpy.square((gamma - g_e) / self.eb.delgamma / g_e))
+            * numpy.exp(-numpy.square((gamma - g_e) / (self.SQRT2 * self.eb.delgamma) / g_e))
         mlt = (1.0 - gamma2 * th) / (1.0 + gamma2 * th)
         m12 = m11 * mlt
         m22 = m12 * mlt
@@ -833,7 +833,7 @@ class ThompsonSource:
             # red-shifts) the spectrum when the emittance spread is enabled; a
             # proposal fixed at the on-axis energy would miss that tail.
             e_peak = self._direction_energy_vec(n_phys, v)
-            sigma_E = numpy.sqrt(2.0) * eb.delgamma * e_peak
+            sigma_E = 2.0 * eb.delgamma * e_peak
             en = e_peak + sigma_E * rng.standard_normal(batch)
 
             vflux = self.volume_flux(x, y, z)
@@ -1000,8 +1000,8 @@ def _nb_vflux(x, y, z, length_eb, length_lp, sn, cs, x0, y0, z0, delay,
     y1 = -sn * z + cs * y
     z1 = cs * z + sn * y
     zz = z - z0
-    xw2 = (betax + zz * zz / betax) * epsx / gamma
-    yw2 = (betay + zz * zz / betay) * epsy / gamma
+    xw2 = 2 * (betax + zz * zz / betax) * epsx / gamma
+    yw2 = 2 * (betay + zz * zz / betay) * epsy / gamma
     lw2 = (rlength + z1 * z1 / rlength) * rk
     k = ((z + z1 - z0 - delay) / length) ** 2 \
         + (x - x0) ** 2 / xw2 + (y - y0) ** 2 / yw2 + (x1 * x1 + y1 * y1) / lw2
@@ -1021,11 +1021,11 @@ def _nb_flux(nx, ny, nz, vx, vy, vz, e, total_flux, delgamma, gamma, photonenerg
     g = (2.0 * ac + numpy.sqrt(4.0 * ac * ac + koef)) / koef
     g2 = g * g
     g_e = gamma
-    res = total_flux * e * 1.5 / numpy.pi ** 1.5 / delgamma / g_e \
+    res = total_flux * e * 1.5 / numpy.pi ** 1.5 / (numpy.sqrt(2.0) * delgamma) / g_e \
         * photonenergy / (e * e) * g_e ** 5 \
         / (1.0 + g2 * th2 + 4.0 * ac * g_e) ** 2 / (1.0 + 2.0 * g * ac) \
         * (1.0 + ((1.0 - g2 * th2) / (1.0 + g2 * th2)) ** 2) \
-        * numpy.exp(-((g - g_e) / delgamma / g_e) ** 2)
+        * numpy.exp(-((g - g_e) / (numpy.sqrt(2.0) * delgamma) / g_e) ** 2)
     if numpy.isfinite(res):
         return res
     return 0.0
@@ -1040,10 +1040,10 @@ def _nb_stokes(nx, ny, nz, vx, vy, vz, e, total_flux, delgamma, gamma, photonene
     g = (2.0 * ac + numpy.sqrt(4.0 * ac * ac + koef)) / koef
     g2 = g * g
     g_e = gamma
-    m11 = total_flux * e * 3.0 / numpy.pi ** 1.5 / delgamma / g_e \
+    m11 = total_flux * e * 3.0 / numpy.pi ** 1.5 / (numpy.sqrt(2.0) * delgamma) / g_e \
         * photonenergy / (e * e) * g_e ** 5 \
         / (1.0 + g2 * th + 4.0 * ac * g_e) ** 2 / (1.0 + 2.0 * g * ac) \
-        * numpy.exp(-((g - g_e) / delgamma / g_e) ** 2)
+        * numpy.exp(-((g - g_e) / (numpy.sqrt(2.0) * delgamma) / g_e) ** 2)
     mlt = (1.0 - g2 * th) / (1.0 + g2 * th)
     m12 = m11 * mlt
     m22 = m12 * mlt
@@ -1137,15 +1137,15 @@ def _nb_get_ray(gamma, number, delgamma, length, epsx, epsy, betax, betay,
     MULT = 2.0
     ray = numpy.zeros(18)
 
-    xw2_0 = betax * epsx / gamma
-    yw2_0 = betay * epsy / gamma
+    xw2_0 = 2 * betax * epsx / gamma
+    yw2_0 = 2 * betay * epsy / gamma
     xw_0 = numpy.sqrt(xw2_0)
     yw_0 = numpy.sqrt(yw2_0)
     rk = 3.1615267734966924e-26 / photonenergy
     lw2_0 = rlength * rk
     lw_0 = numpy.sqrt(lw2_0)
-    x_spread = numpy.sqrt(epsx / gamma / betax)
-    y_spread = numpy.sqrt(epsy / gamma / betay)
+    x_spread = numpy.sqrt(2 * epsx / gamma / betax)
+    y_spread = numpy.sqrt(2 * epsy / gamma / betay)
 
     MC2_SI = 0.5109989461 * 1.602176634e-19 * 1e6
     ac = photonenergy / MC2_SI if is_compton else 0.0

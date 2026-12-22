@@ -30,6 +30,12 @@ transverse momentum spread (this slightly broadens and shifts the spectrum).</li
 <li>Click <b>Run Shadow4/Source</b>.</li>
 </ol>
 
+<p>Throughout the code, a Gaussian transverse &ldquo;width&rdquo; (laser pulse and
+electron bunch) denotes the 1/e intensity (density) radius, i.e. &radic;2 times the rms
+&sigma;, so the transverse profile is exp(&minus;r<sup>2</sup>/w<sup>2</sup>). The
+emittances are rms normalized emittances, and the electron energy spread is the rms
+relative spread.</p>
+
 <p>The output is a <code>ShadowData</code>/<code>S4Beam</code> that can be written
 to HDF5 with the <b>Shadow4 File Writer</b> or traced through shadow4 optical
 elements.</p>
