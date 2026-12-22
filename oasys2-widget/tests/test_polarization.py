@@ -66,9 +66,16 @@ def test_ray_efield_orthogonality_and_handedness():
     assert numpy.abs(numpy.sum(Ep * v, axis=1)).max() < 1e-12
     assert numpy.abs(numpy.sum(Es * Ep, axis=1)).max() < 1e-12
     # SHADOW4 handedness: u_p = u_s x v  =>  Ep is parallel to Es x v.
-    Ep_unit = Ep / (numpy.linalg.norm(Ep, axis=1, keepdims=True) + 1e-30)
-    Esxv = numpy.cross(Es, v)
-    Esxv_unit = Esxv / (numpy.linalg.norm(Esxv, axis=1, keepdims=True) + 1e-30)
+    # Skip degenerate rays (purely s- or p-polarized, so one E-field component
+    # vanishes and the handedness is undefined). These occur at the on-axis
+    # energy where the scattered radiation is exactly linearly polarized.
+    norm_Ep = numpy.linalg.norm(Ep, axis=1)
+    norm_Es = numpy.linalg.norm(Es, axis=1)
+    good = (norm_Ep > 1e-9) & (norm_Es > 1e-9)
+    assert good.sum() > 0, "all rays are degenerate"
+    Ep_unit = Ep[good] / norm_Ep[good, None]
+    Esxv = numpy.cross(Es[good], v[good])
+    Esxv_unit = Esxv / numpy.linalg.norm(Esxv, axis=1, keepdims=True)
     dot = numpy.sum(Ep_unit * Esxv_unit, axis=1)
     assert numpy.all(dot > 0.99), "Ep is not parallel to Es x v"
 
