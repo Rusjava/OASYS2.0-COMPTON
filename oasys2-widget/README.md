@@ -144,3 +144,5 @@ shadow4 optical element.
 ## License
 
 GPL-3.0-or-later (same as the original Java sources).
+
+The widgets were created with AI assistance (OpenCode and DeepSeek models).
